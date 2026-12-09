@@ -1,11 +1,14 @@
-function LocationTab({ daten }) {
-    console.log("LocationTab:", daten);
+import { VegaLite } from "react-vega";
+import locationSpec from "../diagramme/location_spec.json";
 
-    return (
-        <div>
-            <p>Standortvergleich</p>
-            <p>Anzahl Datensätze: {daten.length}</p>
-        </div>
+function LocationTab({ data }) {
+    const measuredData = data.filter((entry) =>
+        entry.pedestrians_count !== null &&
+        entry.collection_type === "measured"
+    );
+
+    return(
+        <VegaLite spec={locationSpec} data={{ locations: measuredData }} />
     );
 }
 

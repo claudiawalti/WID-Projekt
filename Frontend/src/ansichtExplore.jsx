@@ -29,6 +29,10 @@ function AnsichtExplore({ data }) {
             <div className="chart-box">
                 <h2>Zeitliche Entwicklung</h2>
                 <TimeTab data={filteredData} />
+                <h2>Standort-Vergleich</h2>
+                <LocationTab data={filteredData} />
+                <h2>Laufrichtungsvergleich</h2>
+                <DirectionTab data={filteredData} />
             </div>
 
         </div>
