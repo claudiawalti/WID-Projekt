@@ -1,9 +1,9 @@
+import { VegaLite } from "react-vega";
+import temperatureSpec from "../diagramme/spec_temperature.json";
+
 function TemperatureTab({ data }) {
     return (
-        <div>
-            <p>Fussgängerfrequenz nach Temperatur</p>
-            <p>Anzahl Datensätze: {data.length}</p>
-        </div>
+        <VegaLite spec={temperatureSpec} data={{ temperatures:data }} />
     );
 }
 
