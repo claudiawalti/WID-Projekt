@@ -21,9 +21,15 @@ function AnsichtExplore({ data }) {
                 <option value="2022">2022</option>
                 <option value="2023">2023</option>
                 <option value="2024">2024</option>
+                <option value="2025">2025</option>
             </select>
 
-<p> Anzahl Datensätze: {filteredData.length} </p>
+            <p> Anzahl Datensätze: {filteredData.length} </p>
+
+            <div className="chart-box">
+                <h2>Zeitliche Entwicklung</h2>
+                <TimeTab data={filteredData} />
+            </div>
 
         </div>
     );
