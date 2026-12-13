@@ -1,14 +1,16 @@
-import {Typography, Button, IconButton } from "@mui/material";
+import {Typography, IconButton } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import { blue } from "@mui/material/colors";
 
 export const Header = ({onMenuClick}) => (
   <div className="header">
     <header>
       <div className="container">
       <IconButton 
-        class="buttonSidebar"  
+        className="buttonSidebar"  
         onClick={onMenuClick}
         size = "large"
+        sx={{ backgroundColor: "white", color: "black"}}
       >
           <MenuIcon fontSize="large" />
       </IconButton>
@@ -18,7 +20,7 @@ export const Header = ({onMenuClick}) => (
         sx={{ color: "black", textAlign: "center" , fontWeight: "bold"}}
         
       >
-        Zürich Bevölkerungs blabla
+        Zürich Fussgängeranalyse
       </Typography>
       <img
       width= "300"
