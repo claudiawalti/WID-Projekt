@@ -1,12 +1,13 @@
 
 export const Footer = () => (
-  <div className="footer">
-    <footer>
+  
+    <footer className="footer">
         <div>
-            Hallo
+            © 2026 3050 WID-Projekt, FHNW
+        </div>
+        <div>
+          Carmen Schwammberger, Claudia Walti
         </div>
     </footer>
 
-    
-  </div>
 );

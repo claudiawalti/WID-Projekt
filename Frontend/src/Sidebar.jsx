@@ -1,23 +1,186 @@
-import { Drawer,IconButton, List, ListItemButton, ListItemText } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import {   Drawer,
+  Typography,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Checkbox,
+  ListItemText,
+  ToggleButton,
+  ToggleButtonGroup,
+  Slider
+ } from "@mui/material";
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { useApplyDefaultValuesToTimeValidationProps } from "@mui/x-date-pickers/internals";
+import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 
-export const Sidebar = ({ sidebarOpen, onClose }) => (
-  <div
-  className="containerSidebar"
-  >
+export const sidebarWidth = 300;
+
+export const Sidebar = (
+  { sidebarOpen,
+    explore,
+    standorte,
+    standortGewaehlt,
+    handleChange,
+    datumVon,
+    setDatumVon,
+    datumBis,
+    setDatumBis,
+    zeitVon,
+    setZeitVon,
+    zeitBis,
+    setZeitBis,
+    wetterGewaehlt,
+    setWetterGewaehlt,
+    handleWetterChange,
+    wetterListe,
+    alter,
+    handleAlterChange,
+    richtung,
+    handleRichtungChange,
+    temperatur,
+    handleTemperaturChange,
+    tempMin,
+    tempMax
+  }) => (
   <Drawer 
     variant="persistent"
     anchor="left" 
     open={sidebarOpen} 
-    onClose={onClose}>
-     <div style={{ width: 300, padding: 30}}>
-      Hier kommt der Inhalt der Sidebar hin
-    </div>
-    <IconButton 
-        aria-label="close drawer" 
-        onClick={onClose}>
-         <CloseIcon />    
-    </IconButton>
+    sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3 }}}
+    >
+      {explore ? (
+        <div>
+          <Typography variant= "h6" >Filterkriterien</Typography>
+            <div className="filter"> 
+              <FormControl fullWidth>
+                <InputLabel id="standort-label">Standort</InputLabel>
+                  <Select
+                    labelId="standort-label"
+                    label="Standort"
+                    multiple
+                    value={standortGewaehlt}
+                    onChange={handleChange}
+                    renderValue={(auswahl) => `${auswahl}`}
+                  >
+                  {standorte.map((name) => (
+                    <MenuItem key={name} value={name}>
+                      <Checkbox checked={standortGewaehlt.includes(name)} />
+                      <ListItemText primary={name} />
+                    </MenuItem>
+                  ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="wetter-label"> Wetter </InputLabel>
+                    <Select
+                      labelId="wetter-label"
+                      label="Wetter"
+                      multiple
+                      value={wetterGewaehlt}
+                      onChange={handleWetterChange}
+                      renderValue={(auswahl) => `${auswahl}`}
+                    >
+                      {wetterListe.map((name) => (
+                        <MenuItem key={name} value={name}>
+                          <Checkbox checked={wetterGewaehlt.includes(name)} />
+                          <ListItemText primary={name} />
+                        </MenuItem>
+                       ))}
+                     </Select>
+                </FormControl>
+                <Typography variant="subtitle1">Temperatur</Typography>
+                <Slider
+                  value={temperatur}
+                  onChange={handleTemperaturChange}
+                  min={tempMin}
+                  max={tempMax}
+                  valueLabelDisplay="auto"
+                  valueLabelFormat={(wert) => `${wert} °C`}
+                  />
+
+                 <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <div className="datum">
+                   <DatePicker 
+                   label="Von (Datum)"
+                   format="DD.MM.YYYY"
+                   value = {datumVon}
+                   onChange = {setDatumVon}
+                   maxDate={datumBis}
+                   disableFuture
+
+                  />
+                   <DatePicker 
+                   label="Bis (Datum)"
+                   format="DD.MM.YYYY"
+                   value = {datumBis}
+                   onChange = {setDatumBis}
+                  minDate={datumVon}
+                  disableFuture
+                  />
+                </div>
+                <div className="zeit">
+                  <TimePicker
+                    label = "Von (Uhrzeit)"
+                    views = {["hours"]}
+                    ampm = {false}
+                    value = {zeitVon}
+                    onChange = {setZeitVon}
+                  />
+
+                  <TimePicker
+                    label="Bis (Uhrzeit)"
+                    views={["hours"]}
+                    ampm={false}
+                    value={zeitBis}
+                    onChange={setZeitBis}
+                  />
+                </div>
+
+                 </LocalizationProvider>
+
+                 <Typography variant="subtitle1">Altersgruppe:</Typography>
+                  <ToggleButtonGroup
+                    value={alter}
+                    exclusive
+                    onChange={handleAlterChange}
+                    fullWidth
+                    size="small"
+                  >
+                    <ToggleButton value="alle">Alle</ToggleButton>
+                    <ToggleButton value="adult">Erwachsene</ToggleButton>
+                    <ToggleButton value="child">Kinder</ToggleButton>
+                  </ToggleButtonGroup>
+
+                  <Typography variant="subtitle1">Richtung:</Typography>
+                  <ToggleButtonGroup
+                  value={richtung}
+                  exclusive
+                  onChange={handleRichtungChange}
+                  fullWidth
+                  size="small"
+                  sx={{ "& .MuiToggleButton-root": { textTransform: "none", fontSize: "0.8rem" } }}
+                >
+                  <ToggleButton value="beide">Beide</ToggleButton>
+                  <ToggleButton value="ltr">Links→Rechts</ToggleButton>
+                  <ToggleButton value="rtl">Rechts→Links</ToggleButton>
+                </ToggleButtonGroup>
+            </div>    
+        </div>
+      ): (
+        <Typography
+          sx={{
+          display: "flex",
+          alignItems: "center",
+          height: "100%",
+          textAlign: "center",
+          }}>
+          Filterkriterien können nur im Explorer-Modus benutzt werden!
+        </Typography>
+      )}
   </Drawer>
-  </div>
 );

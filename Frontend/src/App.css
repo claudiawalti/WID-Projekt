@@ -14,9 +14,27 @@ body {
   font-size: 2rem;
 }
 
-.buttonSidebar {
-  
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+
+.datum {
+  display: flex;
+  flex-direction: column;
+  gap: 9px
+}
  
+.zeit {
+  display: flex;
+  gap: 9px
+}
+
+.buttonSidebar{
+  background-color: aliceblue;
+
+}
 
 }
 .container {
@@ -32,13 +50,15 @@ body {
 }
 
 .footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  position: sticky;
   width: 100%;
+  box-sizing: border-box;
   background-color: #5770ff;
   color: black;
-  text-align: center;
+  padding: 10px
 }
 
 .containerSidebar{
