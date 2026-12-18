@@ -8,14 +8,12 @@ import {   Drawer,
   ListItemText,
   ToggleButton,
   ToggleButtonGroup,
-  Slider
+  Slider,
+  Button
  } from "@mui/material";
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useApplyDefaultValuesToTimeValidationProps } from "@mui/x-date-pickers/internals";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 
 export const sidebarWidth = 300;
@@ -35,7 +33,6 @@ export const Sidebar = (
     zeitBis,
     setZeitBis,
     wetterGewaehlt,
-    setWetterGewaehlt,
     handleWetterChange,
     wetterListe,
     alter,
@@ -45,17 +42,18 @@ export const Sidebar = (
     temperatur,
     handleTemperaturChange,
     tempMin,
-    tempMax
+    tempMax,
+    handleResetButton
   }) => (
   <Drawer 
     variant="persistent"
     anchor="left" 
     open={sidebarOpen} 
-    sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3 }}}
+    sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3, backgroundColor: "#f7dde8", color: "#392b34" }}}
     >
       {explore ? (
         <div>
-          <Typography variant= "h6" >Filterkriterien</Typography>
+          <Typography variant= "h6" sx={{ color: "#945d78" }} >Filterkriterien</Typography>
             <div className="filter"> 
               <FormControl fullWidth>
                 <InputLabel id="standort-label">Standort</InputLabel>
@@ -65,7 +63,8 @@ export const Sidebar = (
                     multiple
                     value={standortGewaehlt}
                     onChange={handleChange}
-                    renderValue={(auswahl) => `${auswahl}`}
+                    renderValue={(auswahl) => 
+                      auswahl.length === standorte.length ? "Alle Standorte" : `${auswahl.length} Standorte`}
                   >
                   {standorte.map((name) => (
                     <MenuItem key={name} value={name}>
@@ -75,7 +74,7 @@ export const Sidebar = (
                   ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth >
                   <InputLabel id="wetter-label"> Wetter </InputLabel>
                     <Select
                       labelId="wetter-label"
@@ -83,7 +82,8 @@ export const Sidebar = (
                       multiple
                       value={wetterGewaehlt}
                       onChange={handleWetterChange}
-                      renderValue={(auswahl) => `${auswahl}`}
+                      renderValue={(auswahl) => 
+                        auswahl.length === wetterListe.length ? "Alle Wetterbedingungen" : `${auswahl.length} ausgewählt`}
                     >
                       {wetterListe.map((name) => (
                         <MenuItem key={name} value={name}>
@@ -93,7 +93,7 @@ export const Sidebar = (
                        ))}
                      </Select>
                 </FormControl>
-                <Typography variant="subtitle1">Temperatur</Typography>
+                <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Temperatur</Typography>
                 <Slider
                   value={temperatur}
                   onChange={handleTemperaturChange}
@@ -101,6 +101,7 @@ export const Sidebar = (
                   max={tempMax}
                   valueLabelDisplay="auto"
                   valueLabelFormat={(wert) => `${wert} °C`}
+                  sx={{ color: "#945d78" }}
                   />
 
                  <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -143,7 +144,7 @@ export const Sidebar = (
 
                  </LocalizationProvider>
 
-                 <Typography variant="subtitle1">Altersgruppe:</Typography>
+                 <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Altersgruppe:</Typography>
                   <ToggleButtonGroup
                     value={alter}
                     exclusive
@@ -156,7 +157,7 @@ export const Sidebar = (
                     <ToggleButton value="child">Kinder</ToggleButton>
                   </ToggleButtonGroup>
 
-                  <Typography variant="subtitle1">Richtung:</Typography>
+                  <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Richtung:</Typography>
                   <ToggleButtonGroup
                   value={richtung}
                   exclusive
@@ -166,9 +167,16 @@ export const Sidebar = (
                   sx={{ "& .MuiToggleButton-root": { textTransform: "none", fontSize: "0.8rem" } }}
                 >
                   <ToggleButton value="beide">Beide</ToggleButton>
-                  <ToggleButton value="ltr">Links→Rechts</ToggleButton>
-                  <ToggleButton value="rtl">Rechts→Links</ToggleButton>
+                  <ToggleButton value="bahnhof">Bahnhof</ToggleButton>
+                  <ToggleButton value="see">See</ToggleButton>
                 </ToggleButtonGroup>
+                <Button 
+                  variant="contained"
+                  fullWidth 
+                  onClick={handleResetButton} 
+                  sx={{ backgroundColor: "#945d78", color: "#ffffff", marginTop: 2 }} >
+                  Filter zurücksetzen
+                </Button>
             </div>    
         </div>
       ): (

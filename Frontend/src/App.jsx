@@ -1,4 +1,5 @@
 import "./App.css";
+import { Typography } from "@mui/material";
 import { useState } from "react";
 import Switch from "@mui/material/Switch";
 import { Header } from "./Header";
@@ -13,27 +14,63 @@ import dayjs from "dayjs"
 const standorte = [...new Set(daten.map((e) => e.location_name.trim()))];
 const wetterListe = [...new Set(daten.map((e) => e.weather_condition))];
 
-const temperaturen = daten.map((e) => e.temperature);
+const temperaturen = daten.map((e) => e.temperature).filter((wert) => wert !== null);
 const tempMin = Math.floor(Math.min(...temperaturen));
 const tempMax = Math.ceil(Math.max(...temperaturen));
 
-const anzahl = (e, alter, richtung) => {
-  let erwachsene = e.adult_ltr_pedestrians_count + e.adult_rtl_pedestrians_count;
-  let kinder = e.child_ltr_pedestrians_count + e.child_rtl_pedestrians_count;
-
+const richtungAnzahl = (e, alter, richtung) => {
+  if (alter === "adult") {
+    if (richtung === "ltr") {
+      return e.adult_ltr_pedestrians_count;
+    }
+    return e.adult_rtl_pedestrians_count;
+  }
+  if (alter === "child") {
+    if (richtung === "ltr") {
+      return e.child_ltr_pedestrians_count;
+    }
+    return e.child_rtl_pedestrians_count;
+  }
   if (richtung === "ltr") {
-    erwachsene = e.adult_ltr_pedestrians_count;
-    kinder = e.child_ltr_pedestrians_count;
+    return e.ltr_pedestrians_count;
   }
-  if (richtung === "rtl") {
-    erwachsene = e.adult_rtl_pedestrians_count;
-    kinder = e.child_rtl_pedestrians_count;
+  return e.rtl_pedestrians_count;
+};
+
+const anzahl = (e, alter, richtung) => {
+  if (alter === "alle" && richtung === "beide") {
+    return e.pedestrians_count;
   }
 
-  if (alter === "adult") return erwachsene;
-  if (alter === "child") return kinder;
-  return erwachsene + kinder;
+  const links = richtungAnzahl(e, alter, "ltr");
+  const rechts = richtungAnzahl(e, alter, "rtl");
+
+  if (richtung === "bahnhof") {
+    if (e.ltr_label === "Hauptbahnhof") {
+      return links;
+    }
+    if (e.rtl_label === "Hauptbahnhof") {
+      return rechts;
+    }
+    return null;
+  }
+  if (richtung === "see") {
+    if (e.ltr_label === "Bürkliplatz") {
+      return links;
+    }
+    if (e.rtl_label === "Bürkliplatz") {
+      return rechts;
+    }
+    return null;
+  }
+  if (links == null || rechts == null) {
+    return null;
+  }
+  return links + rechts;
 };
+
+
+
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -57,15 +94,28 @@ function App() {
   
   const handleAlterChange = (event, neuerWert) => {
     if (neuerWert !== null) setAlter(neuerWert);
-  }
+  };
   const handleRichtungChange = (event, neuerWert) => {
   if (neuerWert !== null) setRichtung(neuerWert);
-};
+  };
+  const handleResetButton = () => {
+    setStandortGewaehlt(standorte);
+    setWetterGewaehlt(wetterListe);
+    setTemperatur([tempMin, tempMax]);
+    setDatumVon(null);
+    setDatumBis(null);
+    setZeitVon(dayjs().hour(0));
+    setZeitBis(dayjs().hour(23));
+    setAlter("alle");
+    setRichtung("beide");
+  };
+
 
   const gefilterteDaten = daten.filter((e) => {
-    const datum = e.timestamp.slice(0, 10);
-
-    const stunde = new Date(e.timestamp.replace(" ", "T")).getHours();
+    const zeitpunkt = dayjs(e.timestamp);
+    const datum = zeitpunkt.format("YYYY-MM-DD");
+    const stunde = zeitpunkt.hour();
+    
 
     const von = zeitVon ? zeitVon.hour() : 0;
     const bis = zeitBis ? zeitBis.hour() : 23;
@@ -75,28 +125,34 @@ function App() {
         ? stunde >= von && stunde <= bis
         : stunde >= von || stunde <= bis;
 
+    const temperaturFilterAktiv =
+      temperatur[0] !== tempMin ||
+      temperatur[1] !== tempMax;
 
+    const temperaturPasst =
+      !temperaturFilterAktiv ||
+      (
+        e.temperature != null &&
+        e.temperature >= temperatur[0] &&
+        e.temperature <= temperatur[1]
+      );
+  
   return (
     standortGewaehlt.includes(e.location_name.trim()) &&
     wetterGewaehlt.includes(e.weather_condition) &&
     (!datumVon || datum >= datumVon.format("YYYY-MM-DD")) &&
     (!datumBis || datum <= datumBis.format("YYYY-MM-DD")) &&
     imZeitfenster &&
-    e.temperature >= temperatur[0] &&
-    e.temperature <= temperatur[1]
+    temperaturPasst
   );
 });
 
- const datenMitAnzahl = gefilterteDaten.map((e) => ({
+const datenMitAnzahl = gefilterteDaten.map((e) => ({
     ...e,
-    anzahl: anzahl(e, alter, richtung)
-  }));
-  
-
-  console.log(gefilterteDaten.length);
-  console.log(datenMitAnzahl[0])
-  console.log(datenMitAnzahl.reduce((summe, e) => summe + e.anzahl, 0));
- 
+    anzahl: anzahl(e, alter, richtung),
+    anzahlLtr: richtungAnzahl(e, alter, "ltr"),
+    anzahlRtl: richtungAnzahl(e, alter, "rtl")
+  }));  
 
   return (
     <div className="app">
@@ -115,7 +171,6 @@ function App() {
       zeitBis = {zeitBis}
       setZeitBis = {setZeitBis}
       wetterGewaehlt = {wetterGewaehlt}
-      setWetterGewaehlt = {setWetterGewaehlt}
       handleWetterChange = {handleWetterChange}
       wetterListe = {wetterListe}
       alter = {alter}
@@ -126,31 +181,54 @@ function App() {
       tempMax = {tempMax}
       temperatur={temperatur}
       handleTemperaturChange={handleTemperaturChange}
+      handleResetButton={handleResetButton}
       />
 
       <div
         className="content"
         style={{
           marginLeft: sidebarOpen ? sidebarWidth : 0,
-          transition: "margin-left 0.3s",
+          width: sidebarOpen ? `calc(100% - ${sidebarWidth}px)` : "100%"
         }}
       >
         <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
 
         <main className="main">
           <div className="switch">
-            <span>Fokusfrage</span>
+            <Typography 
+              variant="body1" 
+              component="span" 
+              sx={{ color: "#945d78", fontWeight: "bold" }} >
+              Fokusfrage
+            </Typography>
             <Switch
               checked={explore}
               onChange={(event) => setExplore(event.target.checked)}
+              sx={{ "& .MuiSwitch-switchBase.Mui-checked": {
+                color: "#945d78"
+              },
+              " & .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+                backgroundColor: "#d889ab"
+              }
+            }}
             />
-            <span>Explore</span>
+            <Typography 
+              variant="body1" 
+              component="span" 
+              sx={{ color: "#945d78", fontWeight: "bold" }} >
+              Explore
+            </Typography>
           </div>
 
           {explore ? (
-            <AnsichtExplore data={datenMitAnzahl} />
+            <AnsichtExplore 
+              key={sidebarOpen ? "offen" : "geschlossen"} 
+              data={datenMitAnzahl} 
+              richtung={richtung} />
           ) : (
-            <AnsichtFokus data={daten} />
+            <AnsichtFokus 
+              key={sidebarOpen ? "offen" : "geschlossen"}
+              data={daten} />
           )}
         </main>
 

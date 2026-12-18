@@ -1,11 +1,23 @@
+import { Typography } from "@mui/material";
 import { VegaLite } from "react-vega";
 import directionSpec from "../diagramme/spec_direction.json";
 
-function DirectionTab({ data }) {
+function DirectionTab({ data, richtung }) {
+
+    if (richtung !== "beide") {
+        return(
+            <Typography 
+                variant="body2" 
+                sx={{ color: "#75646e" }}>
+                Wähle beide Laufrichtungen aus, wenn du sie miteinander vergleichen möchtest.
+            </Typography>
+        );
+    }
+
     const measuredData = data.filter((entry) =>
         entry.collection_type === "measured" &&
-        entry.ltr_pedestrians_count !== null &&
-        entry.rtl_pedestrians_count !== null
+        entry.anzahlLtr !== null &&
+        entry.anzahlRtl !== null
     );
 
     const directionData = []
@@ -14,15 +26,16 @@ function DirectionTab({ data }) {
         directionData.push({
             location_name: entry.location_name,
             direction: entry.ltr_label,
-            count: entry.ltr_pedestrians_count
+            count: entry.anzahlLtr
         });
 
         directionData.push({
             location_name: entry.location_name,
             direction: entry.rtl_label,
-            count: entry.rtl_pedestrians_count
+            count: entry.anzahlRtl
         });
     }
+
 
     return (
         <VegaLite spec={directionSpec} data={{ directions: directionData }} />
