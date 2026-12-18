@@ -93,15 +93,28 @@ function App() {
   
   const handleAlterChange = (event, neuerWert) => {
     if (neuerWert !== null) setAlter(neuerWert);
-  }
+  };
   const handleRichtungChange = (event, neuerWert) => {
   if (neuerWert !== null) setRichtung(neuerWert);
-};
+  };
+  const handleResetButton = () => {
+    setStandortGewaehlt(standorte);
+    setWetterGewaehlt(wetterListe);
+    setTemperatur([tempMin, tempMax]);
+    setDatumVon(null);
+    setDatumBis(null);
+    setZeitVon(dayjs().hour(0));
+    setZeitBis(dayjs().hour(23));
+    setAlter("alle");
+    setRichtung("beide");
+  };
+
 
   const gefilterteDaten = daten.filter((e) => {
-    const datum = e.timestamp.slice(0, 10);
-
-    const stunde = new Date(e.timestamp.replace(" ", "T")).getHours();
+    const zeitpunkt = dayjs(e.timestamp);
+    const datum = zeitpunkt.format("YYYY-MM-DD");
+    const stunde = zeitpunkt.hour();
+    
 
     const von = zeitVon ? zeitVon.hour() : 0;
     const bis = zeitBis ? zeitBis.hour() : 23;
