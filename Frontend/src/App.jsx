@@ -1,6 +1,6 @@
 import "./App.css";
 import { Typography } from "@mui/material";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Switch from "@mui/material/Switch";
 import { Header } from "./Header";
 import { Sidebar, sidebarWidth } from "./Sidebar";
@@ -73,6 +73,7 @@ const anzahl = (e, alter, richtung) => {
 
 
 function App() {
+  const [meldung, setMeldung] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [explore, setExplore] = useState(false);
 
@@ -136,6 +137,26 @@ function App() {
         e.temperature >= temperatur[0] &&
         e.temperature <= temperatur[1]
       );
+
+    useEffect(() => {
+      fetch("http://localhost:8000/api", {
+        headers: {
+          Accept: "application/json"
+        }
+      })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("API-Anfrage fehsgeschlagen");
+          }
+          return response.json();
+        })
+        .then(data => {
+          setMeldung(data.message);
+        })
+        .catch(error => {
+          console.error(error);
+        });
+    }, []);
   
   return (
     standortGewaehlt.includes(e.location_name.trim()) &&
@@ -219,7 +240,6 @@ const datenMitAnzahl = gefilterteDaten.map((e) => ({
               Explore
             </Typography>
           </div>
-
           {explore ? (
             <AnsichtExplore 
               key={sidebarOpen ? "offen" : "geschlossen"} 
