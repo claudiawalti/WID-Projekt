@@ -1,13 +1,17 @@
-
+import { Typography } from "@mui/material";
 export const Footer = () => (
   
     <footer className="footer">
-        <div>
+        <Typography 
+            variant="body2"
+            sx={{ color: "#ffffff" }}>
             © 2026 3050 WID-Projekt, FHNW
-        </div>
-        <div>
+        </Typography>
+        <Typography 
+            variant="body2"
+            sx={{ color: "#ffffff" }}>
           Carmen Schwammberger, Claudia Walti
-        </div>
+        </Typography>
     </footer>
 
 );
