@@ -167,9 +167,16 @@ export const Sidebar = (
                   sx={{ "& .MuiToggleButton-root": { textTransform: "none", fontSize: "0.8rem" } }}
                 >
                   <ToggleButton value="beide">Beide</ToggleButton>
-                  <ToggleButton value="ltr">Links→Rechts</ToggleButton>
-                  <ToggleButton value="rtl">Rechts→Links</ToggleButton>
+                  <ToggleButton value="bahnhof">Bahnhof</ToggleButton>
+                  <ToggleButton value="see">See</ToggleButton>
                 </ToggleButtonGroup>
+                <Button 
+                  variant="contained"
+                  fullWidth 
+                  onClick={handleResetButton} 
+                  sx={{ backgroundColor: "#945d78", color: "#ffffff", marginTop: 2 }} >
+                  Filter zurücksetzen
+                </Button>
             </div>    
         </div>
       ): (
