@@ -1,4 +1,5 @@
 import "./App.css";
+import { Typography } from "@mui/material";
 import { useState } from "react";
 import Switch from "@mui/material/Switch";
 import { Header } from "./Header";
