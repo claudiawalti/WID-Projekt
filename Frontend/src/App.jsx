@@ -181,31 +181,54 @@ const datenMitAnzahl = gefilterteDaten.map((e) => ({
       tempMax = {tempMax}
       temperatur={temperatur}
       handleTemperaturChange={handleTemperaturChange}
+      handleResetButton={handleResetButton}
       />
 
       <div
         className="content"
         style={{
           marginLeft: sidebarOpen ? sidebarWidth : 0,
-          transition: "margin-left 0.3s",
+          width: sidebarOpen ? `calc(100% - ${sidebarWidth}px)` : "100%"
         }}
       >
         <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
 
         <main className="main">
           <div className="switch">
-            <span>Fokusfrage</span>
+            <Typography 
+              variant="body1" 
+              component="span" 
+              sx={{ color: "#945d78", fontWeight: "bold" }} >
+              Fokusfrage
+            </Typography>
             <Switch
               checked={explore}
               onChange={(event) => setExplore(event.target.checked)}
+              sx={{ "& .MuiSwitch-switchBase.Mui-checked": {
+                color: "#945d78"
+              },
+              " & .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+                backgroundColor: "#d889ab"
+              }
+            }}
             />
-            <span>Explore</span>
+            <Typography 
+              variant="body1" 
+              component="span" 
+              sx={{ color: "#945d78", fontWeight: "bold" }} >
+              Explore
+            </Typography>
           </div>
 
           {explore ? (
-            <AnsichtExplore data={datenMitAnzahl} />
+            <AnsichtExplore 
+              key={sidebarOpen ? "offen" : "geschlossen"} 
+              data={datenMitAnzahl} 
+              richtung={richtung} />
           ) : (
-            <AnsichtFokus data={daten} />
+            <AnsichtFokus 
+              key={sidebarOpen ? "offen" : "geschlossen"}
+              data={daten} />
           )}
         </main>
 
