@@ -13,7 +13,7 @@ import dayjs from "dayjs"
 const standorte = [...new Set(daten.map((e) => e.location_name.trim()))];
 const wetterListe = [...new Set(daten.map((e) => e.weather_condition))];
 
-const temperaturen = daten.map((e) => e.temperature);
+const temperaturen = daten.map((e) => e.temperature).filter((wert) => wert !== null);
 const tempMin = Math.floor(Math.min(...temperaturen));
 const tempMax = Math.ceil(Math.max(...temperaturen));
 
@@ -75,7 +75,18 @@ function App() {
         ? stunde >= von && stunde <= bis
         : stunde >= von || stunde <= bis;
 
+    const temperaturFilterAktiv =
+      temperatur[0] !== tempMin ||
+      temperatur[1] !== tempMax;
 
+    const temperaturPasst =
+      !temperaturFilterAktiv ||
+      (
+        e.temperature != null &&
+        e.temperature >= temperatur[0] &&
+        e.temperature <= temperatur[1]
+      );
+  
   return (
     standortGewaehlt.includes(e.location_name.trim()) &&
     wetterGewaehlt.includes(e.weather_condition) &&
