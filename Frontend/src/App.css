@@ -1,47 +1,110 @@
-body {
-  margin: 0;
+/*Styles Allgemein*/
+
+* {
+  box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff4f8;
+  color: #392b34;
+}
+
+body .MuiTypography-root {
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-width: 0;
+}
+
+.app{
+  min-height: 100vh;
+}
+
+.content {
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+/*Styles Header*/
+
 .header {
-  background-color: #5770ff;
-  color: black;
-  text-align: center;
+  background-color: #945d78;
+  color: #ffffff;
   padding: 16px;
 }
 
-.header h1 {
-  margin: 0;
-  font-size: 2rem;
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
+
+.header img {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+
+/*Styles Sidebar*/
 
 .filter {
   display: flex;
   flex-direction: column;
   gap: 16px;
   margin-top: 16px;
+}
 
 .datum {
   display: flex;
   flex-direction: column;
-  gap: 9px
+  gap: 9px;
 }
  
 .zeit {
   display: flex;
-  gap: 9px
+  flex-direction: column;
+  gap: 9px;
 }
 
 .buttonSidebar{
-  background-color: aliceblue;
-
+  background-color: #945d78;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
 }
 
+body .MuiCheckbox-root {
+  color: #945d78;
 }
-.container {
+
+body .MuiCheckbox-root.Mui-checked{
+  color: #945d78;
+}
+
+
+/*Styles Switch-Button*/
+
+.switch {
   display: flex;
-  flex-direction: row;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
+  padding: 20px;
 }
 
 .closeButton {
@@ -53,15 +116,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items:center;
-  position: sticky;
+  flex-wrap: wrap;
+  gap: 10px;
   width: 100%;
-  box-sizing: border-box;
-  background-color: #5770ff;
-  color: black;
-  padding: 10px
-}
-
-.containerSidebar{
-  display: flex;
-  flex-direction: column;
+  background-color: #945d78;
+  color: #ffffff;
+  padding: 10px;
 }
