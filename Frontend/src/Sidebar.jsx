@@ -8,14 +8,12 @@ import {   Drawer,
   ListItemText,
   ToggleButton,
   ToggleButtonGroup,
-  Slider
+  Slider,
+  Button
  } from "@mui/material";
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useApplyDefaultValuesToTimeValidationProps } from "@mui/x-date-pickers/internals";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 
 export const sidebarWidth = 300;
