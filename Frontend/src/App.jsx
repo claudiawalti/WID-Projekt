@@ -17,23 +17,59 @@ const temperaturen = daten.map((e) => e.temperature).filter((wert) => wert !== n
 const tempMin = Math.floor(Math.min(...temperaturen));
 const tempMax = Math.ceil(Math.max(...temperaturen));
 
-const anzahl = (e, alter, richtung) => {
-  let erwachsene = e.adult_ltr_pedestrians_count + e.adult_rtl_pedestrians_count;
-  let kinder = e.child_ltr_pedestrians_count + e.child_rtl_pedestrians_count;
-
+const richtungAnzahl = (e, alter, richtung) => {
+  if (alter === "adult") {
+    if (richtung === "ltr") {
+      return e.adult_ltr_pedestrians_count;
+    }
+    return e.adult_rtl_pedestrians_count;
+  }
+  if (alter === "child") {
+    if (richtung === "ltr") {
+      return e.child_ltr_pedestrians_count;
+    }
+    return e.child_rtl_pedestrians_count;
+  }
   if (richtung === "ltr") {
-    erwachsene = e.adult_ltr_pedestrians_count;
-    kinder = e.child_ltr_pedestrians_count;
+    return e.ltr_pedestrians_count;
   }
-  if (richtung === "rtl") {
-    erwachsene = e.adult_rtl_pedestrians_count;
-    kinder = e.child_rtl_pedestrians_count;
+  return e.rtl_pedestrians_count;
+};
+
+const anzahl = (e, alter, richtung) => {
+  if (alter === "alle" && richtung === "beide") {
+    return e.pedestrians_count;
   }
 
-  if (alter === "adult") return erwachsene;
-  if (alter === "child") return kinder;
-  return erwachsene + kinder;
+  const links = richtungAnzahl(e, alter, "ltr");
+  const rechts = richtungAnzahl(e, alter, "rtl");
+
+  if (richtung === "bahnhof") {
+    if (e.ltr_label === "Hauptbahnhof") {
+      return links;
+    }
+    if (e.rtl_label === "Hauptbahnhof") {
+      return rechts;
+    }
+    return null;
+  }
+  if (richtung === "see") {
+    if (e.ltr_label === "Bürkliplatz") {
+      return links;
+    }
+    if (e.rtl_label === "Bürkliplatz") {
+      return rechts;
+    }
+    return null;
+  }
+  if (links == null || rechts == null) {
+    return null;
+  }
+  return links + rechts;
 };
+
+
+
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
