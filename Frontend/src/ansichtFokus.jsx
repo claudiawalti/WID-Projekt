@@ -1,3 +1,4 @@
+import { Typography } from "@mui/material";
 import TemperatureTab from "./tabellen/TemperatureTab";
 import TemperatureCountTab from "./tabellen/TemperatureCountTab";
 

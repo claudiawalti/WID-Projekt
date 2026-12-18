@@ -1,14 +1,10 @@
-import { useState } from "react";
+import { Typography } from "@mui/material";
 import TimeTab from "./tabellen/TimeTab";
 import LocationTab from "./tabellen/LocationTab";
 import DirectionTab from "./tabellen/DirectionTab";
 
-function AnsichtExplore({ data }) {
-    const [year, setYear] = useState("all");
-    const filteredData = data.filter((entry) =>
-        year === "all" ||
-        entry.year === Number(year));
-
+function AnsichtExplore({ data, richtung }) {
+    
     return (
         <div className="AnsichtExplore">
             <h1>Explore</h1>
