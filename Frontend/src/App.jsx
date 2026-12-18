@@ -93,21 +93,16 @@ function App() {
     (!datumVon || datum >= datumVon.format("YYYY-MM-DD")) &&
     (!datumBis || datum <= datumBis.format("YYYY-MM-DD")) &&
     imZeitfenster &&
-    e.temperature >= temperatur[0] &&
-    e.temperature <= temperatur[1]
+    temperaturPasst
   );
 });
 
- const datenMitAnzahl = gefilterteDaten.map((e) => ({
+const datenMitAnzahl = gefilterteDaten.map((e) => ({
     ...e,
-    anzahl: anzahl(e, alter, richtung)
-  }));
-  
-
-  console.log(gefilterteDaten.length);
-  console.log(datenMitAnzahl[0])
-  console.log(datenMitAnzahl.reduce((summe, e) => summe + e.anzahl, 0));
- 
+    anzahl: anzahl(e, alter, richtung),
+    anzahlLtr: richtungAnzahl(e, alter, "ltr"),
+    anzahlRtl: richtungAnzahl(e, alter, "rtl")
+  }));  
 
   return (
     <div className="app">
@@ -126,7 +121,6 @@ function App() {
       zeitBis = {zeitBis}
       setZeitBis = {setZeitBis}
       wetterGewaehlt = {wetterGewaehlt}
-      setWetterGewaehlt = {setWetterGewaehlt}
       handleWetterChange = {handleWetterChange}
       wetterListe = {wetterListe}
       alter = {alter}
