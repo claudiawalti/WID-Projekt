@@ -7,30 +7,54 @@ function AnsichtExplore({ data, richtung }) {
     
     return (
         <div className="AnsichtExplore">
-            <h1>Explore</h1>
-            <label> Jahr: </label>
-            <select
-                value={year}
-                onChange={(e) => setYear(e.target.value)}>
-                <option value="all">Alle Jahre</option>
-                <option value="2021">2021</option>
-                <option value="2022">2022</option>
-                <option value="2023">2023</option>
-                <option value="2024">2024</option>
-                <option value="2025">2025</option>
-            </select>
-
-            <p> Anzahl Datensätze: {filteredData.length} </p>
-
-            <div className="chart-box">
-                <h2>Zeitliche Entwicklung</h2>
-                <TimeTab data={filteredData} />
-                <h2>Standort-Vergleich</h2>
-                <LocationTab data={filteredData} />
-                <h2>Laufrichtungsvergleich</h2>
-                <DirectionTab data={filteredData} />
-            </div>
-
+            <Typography
+                variant="h4" 
+                component="h1" 
+                sx={{
+                    color: "#945d78",
+                    fontWeight: "bold",
+                    marginBottom: 2
+                }}>
+                    Explore
+            </Typography>
+            {data.length === 0 ? (
+                <Typography
+                    variant="body1" 
+                    sx={{ color: "#75646e" }}>
+                    Für die ausgewählten Filterkriterien sind keine Daten vorhanden.
+                    Passe die Filter an, um Daten zu sehen
+                </Typography>
+            ) : (
+                <div className="explore-grid">
+                    <div className="chart-box chart-wide">
+                        <Typography
+                            variant="h6" 
+                            component="h2" 
+                            sx={{ color: "#945d78", marginBottom: 2 }}>
+                            Zeitliche Entwicklung
+                        </Typography>
+                        <TimeTab data={data} />
+                    </div>
+                    <div className="chart-box">
+                        <Typography 
+                            variant="h6" 
+                            component="h2" 
+                            sx={{ color: "#945d78", marginBottom: 2 }}>
+                            Standort-Vergleich
+                        </Typography>
+                        <LocationTab data={data} />
+                    </div>
+                    <div className="chart-box">
+                        <Typography 
+                            variant="h6"
+                            component="h2" 
+                            sx= {{ color: "#945d78", marginBottom: 2 }}>
+                            Laufrichtungsvergleich
+                        </Typography>
+                        <DirectionTab data={data} richtung={richtung} />
+                     </div>
+                </div>
+            )}
         </div>
     );
 }

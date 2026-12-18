@@ -107,10 +107,64 @@ body .MuiCheckbox-root.Mui-checked{
   padding: 20px;
 }
 
-.closeButton {
-  display: flex;
-  justify-content: flex-end;
+/*Styles Explore Teil*/
+
+.AnsichtExplore {
+  padding: 25px;
+  width: 100%;
+  min-width: 0;
 }
+
+/*Styles Fokusfrage Teil*/
+
+.AnsichtFokus {
+  padding: 25px;
+  width: 100%;
+  min-width: 0;
+}
+
+/*Styles Diagramme*/
+
+.chart-box {
+  background-color: #ffffff;
+  border: 1px solid #edbfd2;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+  overflow-x: auto;
+  box-shadow: 0 3px 10px #945d7810;
+}
+
+/*CSS grid*/
+
+.explore-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.vega-embed {
+  width: 100%;
+  max-width: 100%;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+}
+
+/*Styles Footer*/
 
 .footer {
   display: flex;
