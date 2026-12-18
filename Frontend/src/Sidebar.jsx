@@ -74,7 +74,7 @@ export const Sidebar = (
                   ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth >
                   <InputLabel id="wetter-label"> Wetter </InputLabel>
                     <Select
                       labelId="wetter-label"
@@ -93,7 +93,7 @@ export const Sidebar = (
                        ))}
                      </Select>
                 </FormControl>
-                <Typography variant="subtitle1">Temperatur</Typography>
+                <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Temperatur</Typography>
                 <Slider
                   value={temperatur}
                   onChange={handleTemperaturChange}
@@ -101,6 +101,7 @@ export const Sidebar = (
                   max={tempMax}
                   valueLabelDisplay="auto"
                   valueLabelFormat={(wert) => `${wert} °C`}
+                  sx={{ color: "#945d78" }}
                   />
 
                  <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -143,7 +144,7 @@ export const Sidebar = (
 
                  </LocalizationProvider>
 
-                 <Typography variant="subtitle1">Altersgruppe:</Typography>
+                 <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Altersgruppe:</Typography>
                   <ToggleButtonGroup
                     value={alter}
                     exclusive
@@ -156,7 +157,7 @@ export const Sidebar = (
                     <ToggleButton value="child">Kinder</ToggleButton>
                   </ToggleButtonGroup>
 
-                  <Typography variant="subtitle1">Richtung:</Typography>
+                  <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Richtung:</Typography>
                   <ToggleButtonGroup
                   value={richtung}
                   exclusive
