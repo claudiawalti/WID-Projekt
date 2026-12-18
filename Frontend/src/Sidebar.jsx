@@ -33,7 +33,6 @@ export const Sidebar = (
     zeitBis,
     setZeitBis,
     wetterGewaehlt,
-    setWetterGewaehlt,
     handleWetterChange,
     wetterListe,
     alter,
@@ -43,17 +42,18 @@ export const Sidebar = (
     temperatur,
     handleTemperaturChange,
     tempMin,
-    tempMax
+    tempMax,
+    handleResetButton
   }) => (
   <Drawer 
     variant="persistent"
     anchor="left" 
     open={sidebarOpen} 
-    sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3 }}}
+    sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3, backgroundColor: "#f7dde8", color: "#392b34" }}}
     >
       {explore ? (
         <div>
-          <Typography variant= "h6" >Filterkriterien</Typography>
+          <Typography variant= "h6" sx={{ color: "#945d78" }} >Filterkriterien</Typography>
             <div className="filter"> 
               <FormControl fullWidth>
                 <InputLabel id="standort-label">Standort</InputLabel>
@@ -63,7 +63,8 @@ export const Sidebar = (
                     multiple
                     value={standortGewaehlt}
                     onChange={handleChange}
-                    renderValue={(auswahl) => `${auswahl}`}
+                    renderValue={(auswahl) => 
+                      auswahl.length === standorte.length ? "Alle Standorte" : `${auswahl.length} Standorte`}
                   >
                   {standorte.map((name) => (
                     <MenuItem key={name} value={name}>
@@ -81,7 +82,8 @@ export const Sidebar = (
                       multiple
                       value={wetterGewaehlt}
                       onChange={handleWetterChange}
-                      renderValue={(auswahl) => `${auswahl}`}
+                      renderValue={(auswahl) => 
+                        auswahl.length === wetterListe.length ? "Alle Wetterbedingungen" : `${auswahl.length} ausgewählt`}
                     >
                       {wetterListe.map((name) => (
                         <MenuItem key={name} value={name}>
