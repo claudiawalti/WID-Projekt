@@ -1,16 +1,34 @@
 import { Typography } from "@mui/material";
 import TemperatureTab from "./tabellen/TemperatureTab";
 import TemperatureCountTab from "./tabellen/TemperatureCountTab";
+import { useState, useEffect } from "react";
 
-function AnsichtFokus({ data }) {
-    const fokusDaten = data.filter((entry) => 
-        entry.location_id === 329 &&
-        entry.year >= 2015 &&
-        entry.temperature !== null &&
-        entry.rtl_pedestrians_count !== null &&
-        entry.collection_type === "measured" &&
-        entry.unverified === false
-    );
+function AnsichtFokus() {
+    const [fokusDaten, setFokusDaten] = useState({
+    anzahlMessungen: null,
+    temperaturen: [],
+    messstunden: []
+});
+
+    useEffect(() => {
+        fetch("http://localhost:8000/api/fokus", {
+            headers: {
+                Accept: "application/json"
+            }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error ("Daten der Fokusansicht konnten nicht geladen werden");
+                }
+                return response.json();
+            })
+            .then(data => {
+                setFokusDaten(data);
+            })
+            .catch(error => {
+                console.error(error)
+            });
+    }, []);
 
     return (
         <div className="AnsichtFokus">
@@ -18,7 +36,7 @@ function AnsichtFokus({ data }) {
                 variant="h4" 
                 component="h1" 
                 sx={{ color: "#945d78", fontWeight: "bold", marginBottom: 2 }} >
-                Temperature und Fussgängerfrequenz
+                Temperatur und Fussgängerfrequenz
             </Typography>
             <Typography 
             variant="body1"
@@ -30,17 +48,17 @@ function AnsichtFokus({ data }) {
             <Typography
                 variant="body2" 
                 sx={{ color: "#75646e" }} >
-                Zeitraum: 2015 bis 2026
+                Zeitraum: 2021 bis 2025
             </Typography>
             <Typography 
                 variant="body2"
                 sx={{ color: "#75646e" }} >
-                Grundlage: Teildatensatz.json
+                Grundlage: Gesamtdatensatz.csv
             </Typography>
             <Typography 
                 variant="body2"
                 sx={{ color: "#75646e", marginBottom: 3 }} >
-                Anzahl Messungen: {fokusDaten.length}
+                Anzahl Messungen: {fokusDaten.anzahlMessungen}
             </Typography>
 
             <div className="focus-grid">
@@ -52,7 +70,7 @@ function AnsichtFokus({ data }) {
                         sx={{ color: "#945d78", marginBottom: 2 }} >
                         Fussgänger pro Stunde und Temperatur
                     </Typography>
-                    <TemperatureTab data={fokusDaten} />
+                    <TemperatureTab data={fokusDaten.temperaturen} />
                 </div>
 
                 <div className="chart-box">
@@ -60,9 +78,9 @@ function AnsichtFokus({ data }) {
                         variant="h6" 
                         component="h2" 
                         sx={{ color: "#945d78", marginBottom: 2 }} >
-                        Fussgänger pro Temperaturklasse
+                        Messstunden pro Temperaturklasse
                     </Typography>
-                    <TemperatureCountTab data={fokusDaten} />
+                    <TemperatureCountTab data={fokusDaten.messstunden} />
                 </div>
             </div>
         </div>

@@ -14,31 +14,8 @@ function DirectionTab({ data, richtung }) {
         );
     }
 
-    const measuredData = data.filter((entry) =>
-        entry.collection_type === "measured" &&
-        entry.anzahlLtr !== null &&
-        entry.anzahlRtl !== null
-    );
-
-    const directionData = []
-
-    for (const entry of measuredData) {
-        directionData.push({
-            location_name: entry.location_name,
-            direction: entry.ltr_label,
-            count: entry.anzahlLtr
-        });
-
-        directionData.push({
-            location_name: entry.location_name,
-            direction: entry.rtl_label,
-            count: entry.anzahlRtl
-        });
-    }
-
-
     return (
-        <VegaLite spec={directionSpec} data={{ directions: directionData }} />
+        <VegaLite spec={directionSpec} data={{ directions: data }} />
     );
 }
 
