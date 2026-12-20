@@ -1,16 +1,41 @@
 import { Typography } from "@mui/material";
 import TemperatureTab from "./tabellen/TemperatureTab";
 import TemperatureCountTab from "./tabellen/TemperatureCountTab";
+import { useState, useEffect } from "react";
 
-function AnsichtFokus({ data }) {
-    const fokusDaten = data.filter((entry) => 
-        entry.location_id === 329 &&
-        entry.year >= 2015 &&
-        entry.temperature !== null &&
-        entry.rtl_pedestrians_count !== null &&
-        entry.collection_type === "measured" &&
-        entry.unverified === false
-    );
+function AnsichtFokus() {
+    const [fokusDaten, setFokusDaten] = useState([]);
+    const [geladen, setGeladen] = useState(false);
+    const [fehler, setFehler] = useState(false);
+
+    useEffect(() => {
+        fetch("http://localhost:8000/api/fokus", {
+            headers: {
+                Accept: "application/json"
+            }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error ("Daten der Fokusansicht konnten nicht geladen werden");
+                }
+                return response.json();
+            })
+            .then(data => {
+                setFokusDaten(data);
+                setGeladen(true);
+            })
+            .catch(error => {
+                setFokusDaten(data);
+                setGeladen(true);
+            });
+    });
+
+    if (fehler) {
+        return <p>Daten der Fokusansicht konnten nicht geladen werden.</p>;
+    }
+    if (!geladen) {
+        return <p>Fokusdaten werden geladen...</p>;
+    }
 
     return (
         <div className="AnsichtFokus">
@@ -30,12 +55,12 @@ function AnsichtFokus({ data }) {
             <Typography
                 variant="body2" 
                 sx={{ color: "#75646e" }} >
-                Zeitraum: 2015 bis 2026
+                Zeitraum: 2021 bis 2026
             </Typography>
             <Typography 
                 variant="body2"
                 sx={{ color: "#75646e" }} >
-                Grundlage: Teildatensatz.json
+                Grundlage: Gesamtdatensatz.csv
             </Typography>
             <Typography 
                 variant="body2"

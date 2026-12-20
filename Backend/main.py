@@ -12,7 +12,8 @@ from datenverarbeitung import (
     zeitMax,
     zeitMin,
     altersgruppen,
-    richtungen)
+    richtungen,
+    fokusdaten)
 
 app = FastAPI()
 
@@ -22,7 +23,7 @@ app.add_middleware(
     allow_methods = ["GET"],
     allow_headers = ["Accept"]
 )
-
+#API Endpunkte
 @app.get("/api")
 def hallo():
     return {"message": "Hallo Claudia"}
@@ -48,3 +49,7 @@ def get_Filterpotionen():
         "altersgruppen": altersgruppen,
         "richtungen": richtungen
     }
+    
+@app.get("/api/fokus")
+def get_fokusdaten():
+    return fokusdaten()

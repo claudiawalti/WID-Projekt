@@ -278,8 +278,7 @@ if (!filterGeladen) {
               richtung={richtung} />
           ) : (
             <AnsichtFokus 
-              key={sidebarOpen ? "offen" : "geschlossen"}
-              data={daten} />
+              key={sidebarOpen ? "offen" : "geschlossen"} />
           )}
         </main>
 
