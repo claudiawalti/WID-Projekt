@@ -11,13 +11,6 @@ import AnsichtExplore from "./ansichtExplore.jsx";
 import dayjs from "dayjs"
 
 
-const standorte = [...new Set(daten.map((e) => e.location_name.trim()))];
-const wetterListe = [...new Set(daten.map((e) => e.weather_condition))];
-
-const temperaturen = daten.map((e) => e.temperature).filter((wert) => wert !== null);
-const tempMin = Math.floor(Math.min(...temperaturen));
-const tempMax = Math.ceil(Math.max(...temperaturen));
-
 const richtungAnzahl = (e, alter, richtung) => {
   if (alter === "adult") {
     if (richtung === "ltr") {
@@ -73,20 +66,64 @@ const anzahl = (e, alter, richtung) => {
 
 
 function App() {
-  const [meldung, setMeldung] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [explore, setExplore] = useState(false);
 
-  const [standortGewaehlt, setStandortGewaehlt] = useState(standorte);
+  const [standortGewaehlt, setStandortGewaehlt] = useState([]);
   const [datumVon, setDatumVon] = useState(null);
   const [datumBis, setDatumBis] = useState(null);
   const [zeitVon, setZeitVon ] = useState(dayjs().hour(0));
   const [zeitBis, setZeitBis ] = useState (dayjs().hour(23));
-  const [wetterGewaehlt, setWetterGewaehlt] = useState(wetterListe);
-  const [temperatur, setTemperatur] = useState([tempMin, tempMax]);
+  const [wetterGewaehlt, setWetterGewaehlt] = useState([]);
+  const [temperatur, setTemperatur] = useState([0, 1]);
   const [alter, setAlter] = useState("alle");
   const [richtung, setRichtung] = useState("beide");
+  const [standorte, setStandorte] = useState([]);
+  const [wetterListe, setWetterListe] = useState([]);
+  const [tempMin, setTempMin] = useState(0);
+  const [tempMax, setTempMax] = useState(1);
+  const [filterGeladen, setFilterGeladen] = useState(false);
+  const [filterFehler, setFilterFehler] = useState(false);
+  const [datumMin, setDatumMin] = useState(null);
+  const [datumMax, setDatumMax] = useState(null);
+  const [zeitMin, setZeitMin] = useState(0);
+  const [zeitMax, setZeitMax] = useState(23);
+  const [altersgruppen, setAltersgruppen] = useState([]);
+  const [richtungen, setRichtungen] = useState([]);
   
+  useEffect(() => {
+    fetch("http://localhost:8000/api/filter", {
+      headers: {
+        Accept: "application/json"
+      }
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error ("Filter konnten nicht geladen werden");
+        }
+        return response.json();
+      })
+      .then(data => {
+        setStandorte(data.standorte);
+        setWetterListe(data.wetterListe);
+        setTempMin(data.tempMin);
+        setTempMax(data.tempMax);
+        setStandortGewaehlt(data.standorte);
+        setWetterGewaehlt(data.wetterListe);
+        setTemperatur([data.tempMin, data.tempMax]);
+        setDatumMin(data.datumMin);
+        setDatumMax(data.datumMax);
+        setZeitMin(data.zeitMin);
+        setZeitMax(data.zeitMax);
+        setAltersgruppen(data.altersgruppen);
+        setRichtungen(data.richtungen);
+        setFilterGeladen(true);
+      })
+      .catch(error => {
+        console.error(error);
+        setFilterFehler(true);
+      });
+  }, []);
 
 
   const handleChange = (e) => setStandortGewaehlt(e.target.value);
@@ -138,25 +175,6 @@ function App() {
         e.temperature <= temperatur[1]
       );
 
-    useEffect(() => {
-      fetch("http://localhost:8000/api", {
-        headers: {
-          Accept: "application/json"
-        }
-      })
-        .then(response => {
-          if (!response.ok) {
-            throw new Error("API-Anfrage fehsgeschlagen");
-          }
-          return response.json();
-        })
-        .then(data => {
-          setMeldung(data.message);
-        })
-        .catch(error => {
-          console.error(error);
-        });
-    }, []);
   
   return (
     standortGewaehlt.includes(e.location_name.trim()) &&
@@ -174,6 +192,13 @@ const datenMitAnzahl = gefilterteDaten.map((e) => ({
     anzahlLtr: richtungAnzahl(e, alter, "ltr"),
     anzahlRtl: richtungAnzahl(e, alter, "rtl")
   }));  
+
+if (filterFehler) {
+  return<p>Filter konnten nicht geladen werden.</p>;
+}
+if (!filterGeladen) {
+  return <p>Filter werden geladen...</p>
+}
 
   return (
     <div className="app">
@@ -203,6 +228,12 @@ const datenMitAnzahl = gefilterteDaten.map((e) => ({
       temperatur={temperatur}
       handleTemperaturChange={handleTemperaturChange}
       handleResetButton={handleResetButton}
+      datumMin={datumMin}
+      datumMax={datumMax}
+      zeitMin={zeitMin}
+      zeitMax={zeitMax}
+      altersgruppen={altersgruppen}
+      richtungen={richtungen}
       />
 
       <div
