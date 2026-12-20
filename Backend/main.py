@@ -1,6 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from datenverarbeitung import daten, daten_gueltig
+from datenverarbeitung import (
+    daten,
+    daten_gueltig, 
+    standorte, 
+    wetterListe, 
+    tempMax, 
+    tempMin, 
+    datumMax, 
+    datumMin,
+    zeitMax,
+    zeitMin,
+    altersgruppen,
+    richtungen)
 
 app = FastAPI()
 
@@ -20,4 +32,19 @@ def dateninfo():
     return {
         "anzahl": len(daten),
         "davon gueltig": len(daten_gueltig)
+    }
+    
+@app.get("/api/filter")
+def get_Filterpotionen():
+    return {
+        "standorte": standorte,
+        "wetterListe": wetterListe,
+        "tempMin": tempMin,
+        "tempMax": tempMax,
+        "datumMin": datumMin,
+        "datumMax": datumMax,
+        "zeitMin": zeitMin,
+        "zeitMax": zeitMax,
+        "altersgruppen": altersgruppen,
+        "richtungen": richtungen
     }
