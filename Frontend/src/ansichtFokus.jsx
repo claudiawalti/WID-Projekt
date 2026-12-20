@@ -5,8 +5,6 @@ import { useState, useEffect } from "react";
 
 function AnsichtFokus() {
     const [fokusDaten, setFokusDaten] = useState([]);
-    const [geladen, setGeladen] = useState(false);
-    const [fehler, setFehler] = useState(false);
 
     useEffect(() => {
         fetch("http://localhost:8000/api/fokus", {
@@ -25,17 +23,9 @@ function AnsichtFokus() {
                 setGeladen(true);
             })
             .catch(error => {
-                setFokusDaten(data);
-                setGeladen(true);
+                console.error(error)
             });
-    });
-
-    if (fehler) {
-        return <p>Daten der Fokusansicht konnten nicht geladen werden.</p>;
-    }
-    if (!geladen) {
-        return <p>Fokusdaten werden geladen...</p>;
-    }
+    }, []);
 
     return (
         <div className="AnsichtFokus">
@@ -43,7 +33,7 @@ function AnsichtFokus() {
                 variant="h4" 
                 component="h1" 
                 sx={{ color: "#945d78", fontWeight: "bold", marginBottom: 2 }} >
-                Temperature und Fussgängerfrequenz
+                Temperatur und Fussgängerfrequenz
             </Typography>
             <Typography 
             variant="body1"
@@ -55,7 +45,7 @@ function AnsichtFokus() {
             <Typography
                 variant="body2" 
                 sx={{ color: "#75646e" }} >
-                Zeitraum: 2021 bis 2026
+                Zeitraum: 2021 bis 2025
             </Typography>
             <Typography 
                 variant="body2"
@@ -85,7 +75,7 @@ function AnsichtFokus() {
                         variant="h6" 
                         component="h2" 
                         sx={{ color: "#945d78", marginBottom: 2 }} >
-                        Fussgänger pro Temperaturklasse
+                        Messstunden pro Temperaturklasse
                     </Typography>
                     <TemperatureCountTab data={fokusDaten} />
                 </div>
