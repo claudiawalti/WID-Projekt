@@ -27,17 +27,13 @@ function App() {
   const [wetterListe, setWetterListe] = useState([]);
   const [tempMin, setTempMin] = useState(0);
   const [tempMax, setTempMax] = useState(1);
-  const [filterGeladen, setFilterGeladen] = useState(false);
-  const [filterFehler, setFilterFehler] = useState(false);
   const [datumMin, setDatumMin] = useState(null);
   const [datumMax, setDatumMax] = useState(null);
   const [zeitMin, setZeitMin] = useState(0);
   const [zeitMax, setZeitMax] = useState(23);
   const [altersgruppen, setAltersgruppen] = useState([]);
   const [richtungen, setRichtungen] = useState([]);
-  const [exploreDaten, setExploreDaten] = useState([]);
-  const [exploreLadet, setExploreLaedt] = useState(false);
-  const [exploreFehler, setExploreFehler] = useState(false);
+  const [exploreDaten, setExploreDaten] = useState({timeline: [], locations: [], directions: []});;
   
   useEffect(() => {
     fetch("http://localhost:8000/api/filter", {
@@ -65,21 +61,25 @@ function App() {
         setZeitMax(data.zeitMax);
         setAltersgruppen(data.altersgruppen);
         setRichtungen(data.richtungen);
-        setFilterGeladen(true);
+        setZeitVon(dayjs().hour(data.zeitMin));
+        setZeitBis(dayjs().hour(data.zeitMax));
       })
       .catch(error => {
         console.error(error);
-        setFilterFehler(true);
       });
   }, []);
 
   useEffect(() => {
-  if (!explore || !filterGeladen) return;
+  if (!explore) return;
 
   if (standortGewaehlt.length === 0 || wetterGewaehlt.length === 0) {
-    setExploreDaten([]);
+    setExploreDaten({
+        timeline: [],
+        locations: [],
+        directions: []
+    });
     return;
-  }
+}
 
   const params = new URLSearchParams();
 
@@ -94,8 +94,8 @@ function App() {
     params.set("datumBis", datumBis.format("YYYY-MM-DD"));
   }
 
-  params.set("zeitVon", zeitVon ? zeitVon.hour() : 0);
-  params.set("zeitBis", zeitBis ? zeitBis.hour() : 23);
+  params.set("zeitVon", zeitVon ? zeitVon.hour() : zeitMin);
+  params.set("zeitBis", zeitBis ? zeitBis.hour() : zeitMax);
   params.set("tempMin", temperatur[0]);
   params.set("tempMax", temperatur[1]);
   params.set("alter", alter);
@@ -116,7 +116,7 @@ function App() {
     .catch(error => console.error(error));
 
 }, [
-  explore, filterGeladen, standortGewaehlt, wetterGewaehlt,
+  explore, standortGewaehlt, wetterGewaehlt,
   datumVon, datumBis, zeitVon, zeitBis,
   temperatur, alter, richtung
 ]);
@@ -138,18 +138,12 @@ function App() {
     setTemperatur([tempMin, tempMax]);
     setDatumVon(null);
     setDatumBis(null);
-    setZeitVon(dayjs().hour(0));
-    setZeitBis(dayjs().hour(23));
+    setZeitVon(dayjs().hour(zeitMin));
+    setZeitBis(dayjs().hour(zeitMax));
     setAlter("alle");
     setRichtung("beide");
   };
 
-if (filterFehler) {
-  return<p>Filter konnten nicht geladen werden.</p>;
-}
-if (!filterGeladen) {
-  return <p>Filter werden geladen...</p>
-}
 
   return (
     <div className="app">

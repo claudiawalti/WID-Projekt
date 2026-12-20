@@ -4,7 +4,11 @@ import TemperatureCountTab from "./tabellen/TemperatureCountTab";
 import { useState, useEffect } from "react";
 
 function AnsichtFokus() {
-    const [fokusDaten, setFokusDaten] = useState([]);
+    const [fokusDaten, setFokusDaten] = useState({
+    anzahlMessungen: null,
+    temperaturen: [],
+    messstunden: []
+});
 
     useEffect(() => {
         fetch("http://localhost:8000/api/fokus", {
@@ -20,7 +24,6 @@ function AnsichtFokus() {
             })
             .then(data => {
                 setFokusDaten(data);
-                setGeladen(true);
             })
             .catch(error => {
                 console.error(error)
@@ -55,7 +58,7 @@ function AnsichtFokus() {
             <Typography 
                 variant="body2"
                 sx={{ color: "#75646e", marginBottom: 3 }} >
-                Anzahl Messungen: {fokusDaten.length}
+                Anzahl Messungen: {fokusDaten.anzahlMessungen}
             </Typography>
 
             <div className="focus-grid">
@@ -67,7 +70,7 @@ function AnsichtFokus() {
                         sx={{ color: "#945d78", marginBottom: 2 }} >
                         Fussgänger pro Stunde und Temperatur
                     </Typography>
-                    <TemperatureTab data={fokusDaten} />
+                    <TemperatureTab data={fokusDaten.temperaturen} />
                 </div>
 
                 <div className="chart-box">
@@ -77,7 +80,7 @@ function AnsichtFokus() {
                         sx={{ color: "#945d78", marginBottom: 2 }} >
                         Messstunden pro Temperaturklasse
                     </Typography>
-                    <TemperatureCountTab data={fokusDaten} />
+                    <TemperatureCountTab data={fokusDaten.messstunden} />
                 </div>
             </div>
         </div>

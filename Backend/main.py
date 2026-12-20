@@ -1,8 +1,6 @@
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from datenverarbeitung import (
-    daten,
-    daten_gueltig, 
     standorte, 
     wetterListe, 
     tempMax, 
@@ -25,19 +23,8 @@ app.add_middleware(
     allow_headers = ["Accept"]
 )
 #API Endpunkte
-@app.get("/api")
-def hallo():
-    return {"message": "Hallo Claudia"}
-
-@app.get("/api/dateninfo")
-def dateninfo():
-    return {
-        "anzahl": len(daten),
-        "davon gueltig": len(daten_gueltig)
-    }
-    
 @app.get("/api/filter")
-def get_Filterpotionen():
+def get_filterpotionen():
     return {
         "standorte": standorte,
         "wetterListe": wetterListe,

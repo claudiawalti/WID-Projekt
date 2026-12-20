@@ -15,6 +15,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
+import dayjs from "dayjs";
 
 export const sidebarWidth = 300;
 
@@ -43,6 +44,12 @@ export const Sidebar = (
     handleTemperaturChange,
     tempMin,
     tempMax,
+    datumMin,
+    datumMax,
+    zeitMin,
+    zeitMax,
+    altersgruppen,
+    richtungen,
     handleResetButton
   }) => (
   <Drawer 
@@ -111,7 +118,8 @@ export const Sidebar = (
                    format="DD.MM.YYYY"
                    value = {datumVon}
                    onChange = {setDatumVon}
-                   maxDate={datumBis}
+                   minDate={dayjs(datumMin)}
+                   maxDate={datumBis || dayjs(datumMax)}
                    disableFuture
 
                   />
@@ -120,8 +128,9 @@ export const Sidebar = (
                    format="DD.MM.YYYY"
                    value = {datumBis}
                    onChange = {setDatumBis}
-                  minDate={datumVon}
-                  disableFuture
+                   minDate={datumVon || dayjs(datumMin)}
+                   maxDate={dayjs(datumMax)}
+                   disableFuture
                   />
                 </div>
                 <div className="zeit">
@@ -152,9 +161,9 @@ export const Sidebar = (
                     fullWidth
                     size="small"
                   >
-                    <ToggleButton value="alle">Alle</ToggleButton>
-                    <ToggleButton value="adult">Erwachsene</ToggleButton>
-                    <ToggleButton value="child">Kinder</ToggleButton>
+                    {altersgruppen.map(gruppe => (
+                      <ToggleButton key={gruppe.value} value= {gruppe.value}>{gruppe.label}</ToggleButton>
+                    ))}
                   </ToggleButtonGroup>
 
                   <Typography variant="subtitle1" sx={{ color: "#392b34", fontWeight: "medium" }} >Richtung:</Typography>
@@ -166,9 +175,9 @@ export const Sidebar = (
                   size="small"
                   sx={{ "& .MuiToggleButton-root": { textTransform: "none", fontSize: "0.8rem" } }}
                 >
-                  <ToggleButton value="beide">Beide</ToggleButton>
-                  <ToggleButton value="bahnhof">Bahnhof</ToggleButton>
-                  <ToggleButton value="see">See</ToggleButton>
+                  {richtungen.map(richtung => (
+                    <ToggleButton key={richtung.value} value= {richtung.value}>{richtung.label}</ToggleButton>
+                  ))}
                 </ToggleButtonGroup>
                 <Button 
                   variant="contained"

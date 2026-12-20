@@ -33,7 +33,7 @@ function AnsichtExplore({ data, richtung }) {
                             sx={{ color: "#945d78", marginBottom: 2 }}>
                             Zeitliche Entwicklung
                         </Typography>
-                        <TimeTab data={data} />
+                        <TimeTab data={data.timeline} />
                     </div>
                     <div className="chart-box">
                         <Typography 
@@ -42,7 +42,7 @@ function AnsichtExplore({ data, richtung }) {
                             sx={{ color: "#945d78", marginBottom: 2 }}>
                             Standort-Vergleich
                         </Typography>
-                        <LocationTab data={data} />
+                        <LocationTab data={data.locations} />
                     </div>
                     <div className="chart-box">
                         <Typography 
@@ -51,7 +51,7 @@ function AnsichtExplore({ data, richtung }) {
                             sx= {{ color: "#945d78", marginBottom: 2 }}>
                             Laufrichtungsvergleich
                         </Typography>
-                        <DirectionTab data={data} richtung={richtung} />
+                        <DirectionTab data={data.directions} richtung={richtung} />
                      </div>
                 </div>
             )}
