@@ -59,7 +59,7 @@ Die App ist danach unter http://localhost:5173 erreichbar.
 2. App öffnen: http://localhost:5173. Zwischen «Fokusfrage» und «Explore» wechseln und Filter verwenden.
 
 ## Autorinnen
-- Carmen Schwammberger (carmen.schwammberger@students.fhnw.ch), Claudia Walti (claudia.walti@students.fhnw.ch) (FHNW, Modul 3050 WID)
+- Carmen Schwammberger & Claudia Walti  (FHNW, Modul 3050 WID)
 - Datum: 22.12.2026
 
 Datenquelle: Open Data Portal der Stadt Zürich
