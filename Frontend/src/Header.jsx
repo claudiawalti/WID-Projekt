@@ -22,8 +22,8 @@ export const Header = ({onMenuClick}) => (
         Zürich Fussgängeranalyse
       </Typography>
       <img
-      src ="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/corporate_design/ZH_L%C3%B6weFlaggeSchrift.png.zhweb-transform/content-image-large/ZH_L%C3%B6weFlaggeSchrift.1747571635633.png"
-      alt="Logo Kanton Zürich"
+      src ="/Logo.svg"
+      alt="Logo Fussgängeranalyse"
       />
     
       </div>
