@@ -12,8 +12,10 @@ dateipfad = (
 #Gesamtdatensatz einlesen
 daten = pd.read_csv(dateipfad)
 
+#Standortnamen bereinigen
 daten["location_name"] = daten["location_name"].str.strip()
 
+#Datum und Zeitzone umwandeln
 daten["timestamp"] = pd.to_datetime(
     daten["timestamp"],
     utc = True
@@ -59,6 +61,7 @@ richtungen = [
     {"value": "see", "label": "See"}
 ]
 
+#Fokusdaten definieren im Backend
 def fokusdaten():
     fokus = daten_gueltig[
         (daten_gueltig["location_id"] == 329)
@@ -93,6 +96,7 @@ def fokusdaten():
         "messstunden": messstunden.to_dict(orient="records")
     }
 
+#Dynamische Filterung und Aggregation im Explore-Modus
 def exploredaten(
     standorte, wetter, datumVon, datumBis, zeitVon, zeitBis, tempMin, tempMax, alter, richtung):
     df = daten_gueltig

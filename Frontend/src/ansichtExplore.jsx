@@ -17,6 +17,8 @@ function AnsichtExplore({ data, richtung }) {
                 }}>
                     Explore
             </Typography>
+
+{/*Überprüfung auf leere Daten, Darstellung Diagramme*/}            
             {data.length === 0 ? (
                 <Typography
                     variant="body1" 

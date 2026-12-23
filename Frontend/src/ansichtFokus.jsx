@@ -10,6 +10,7 @@ function AnsichtFokus() {
     messstunden: []
 });
 
+{/*API-Anfrage*/}
     useEffect(() => {
         fetch("http://localhost:8000/api/fokus", {
             headers: {
@@ -62,7 +63,8 @@ function AnsichtFokus() {
             </Typography>
 
             <div className="focus-grid">
-
+                
+{/*Darstellung der Diagramme*/}
                 <div className="chart-box">
                     <Typography
                         variant="h6"
