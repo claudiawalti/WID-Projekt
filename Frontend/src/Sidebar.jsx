@@ -17,8 +17,9 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
 
+{/*Breite der Sidebar*/}
 export const sidebarWidth = 300;
-
+{/*Props entgegennehmen*/}
 export const Sidebar = (
   { sidebarOpen,
     explore,
@@ -58,6 +59,7 @@ export const Sidebar = (
     open={sidebarOpen} 
     sx = {{"& .MuiDrawer-paper": { width: sidebarWidth, boxSizing: "border-box", padding: 3, backgroundColor: "#f7dde8", color: "#392b34" }}}
     >
+{/*Darstellung Filter (nur in Explore-Modus)*/}      
       {explore ? (
         <div>
           <Typography variant= "h6" sx={{ color: "#945d78" }} >Filterkriterien</Typography>

@@ -14,8 +14,10 @@ from datenverarbeitung import (
     fokusdaten,
     exploredaten)
 
+#Fast-API Anwendung erstellen
 app = FastAPI()
 
+#CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins = ["http://localhost:5173"],

@@ -9,11 +9,12 @@ import AnsichtFokus from "./ansichtFokus.jsx";
 import AnsichtExplore from "./ansichtExplore.jsx";
 import dayjs from "dayjs"
 
-
+{/*Definition States für Darstellung*/}
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [explore, setExplore] = useState(false);
 
+{/*Definition States für Filter*/}  
   const [standortGewaehlt, setStandortGewaehlt] = useState([]);
   const [datumVon, setDatumVon] = useState(null);
   const [datumBis, setDatumBis] = useState(null);
@@ -35,6 +36,7 @@ function App() {
   const [richtungen, setRichtungen] = useState([]);
   const [exploreDaten, setExploreDaten] = useState({timeline: [], locations: [], directions: []});;
   
+  {/*Filtermöglichkeiten abrufen*/}
   useEffect(() => {
     fetch("http://localhost:8000/api/filter", {
       headers: {
@@ -69,6 +71,7 @@ function App() {
       });
   }, []);
 
+ {/*Explore-Daten abrufen*/} 
   useEffect(() => {
   if (!explore) return;
 
@@ -81,6 +84,7 @@ function App() {
     return;
 }
 
+{/*Query-Parameter erstellen*/}
   const params = new URLSearchParams();
 
   standortGewaehlt.forEach(wert => params.append("standorte", wert));
@@ -121,7 +125,7 @@ function App() {
   temperatur, alter, richtung
 ]);
 
-
+{/*Event Handler*/}
   const handleChange = (e) => setStandortGewaehlt(e.target.value);
   const handleWetterChange = (e) => setWetterGewaehlt(e.target.value);
   const handleTemperaturChange = (event, neuerWert) => setTemperatur(neuerWert);
@@ -132,6 +136,8 @@ function App() {
   const handleRichtungChange = (event, neuerWert) => {
   if (neuerWert !== null) setRichtung(neuerWert);
   };
+
+ {/*Reset der Filter*/} 
   const handleResetButton = () => {
     setStandortGewaehlt(standorte);
     setWetterGewaehlt(wetterListe);
@@ -144,7 +150,7 @@ function App() {
     setRichtung("beide");
   };
 
-
+{/*Props an Sidebar übergeben*/}
   return (
     <div className="app">
       <Sidebar 
@@ -181,6 +187,7 @@ function App() {
       richtungen={richtungen}
       />
 
+{/*Dynamische Breite*/}
       <div
         className="content"
         style={{
@@ -188,6 +195,8 @@ function App() {
           width: sidebarOpen ? `calc(100% - ${sidebarWidth}px)` : "100%"
         }}
       >
+
+{/*Header, Footer und Switch-Button*/}        
         <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
 
         <main className="main">
